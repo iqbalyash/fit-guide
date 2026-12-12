@@ -19,10 +19,6 @@ import { formatChart } from "@/lib/brand-fit";
 import { brandDescription, brandFaqs, brandJsonLd, brandTitle, shrinkAlert } from "@/lib/brand-copy";
 import { ogSiteName, siteName, siteUrl } from "@/lib/site";
 
-type PageProps = {
-  params: Promise<{ slug: string }>;
-};
-
 const rows: { key: keyof Pick<Brand, "chest" | "waist" | "hip" | "length" | "sleeve">; label: string }[] = [
   { key: "chest", label: "Chest" },
   { key: "waist", label: "Waist" },
@@ -31,10 +27,7 @@ const rows: { key: keyof Pick<Brand, "chest" | "waist" | "hip" | "length" | "sle
   { key: "sleeve", label: "Sleeve" },
 ];
 
-export const dynamic = "force-dynamic";
-
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { slug } = await params;
+export function brandMetadata(slug: string): Metadata {
   const brand = getBrand(slug);
   if (!brand) return { title: "Brand not found" };
   const title = brandTitle(brand);
@@ -60,8 +53,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default async function BrandPage({ params }: PageProps) {
-  const { slug } = await params;
+export function BrandScreen({ slug }: { slug: string }) {
   const brand = getBrand(slug);
   if (!brand) notFound();
 
