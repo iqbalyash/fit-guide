@@ -62,11 +62,11 @@ export function checkFit(
   }
 
   if (brand.fit === "asian-sizing") {
-    sentences.push("This chart is smaller than a US 4XL.");
+    sentences.push("This chart is smaller than a US XXXXL.");
   } else if (brand.fit === "runs-small") {
-    sentences.push("This size runs small against a US 4XL.");
+    sentences.push("This size runs small against a US XXXXL.");
   } else if (brand.fit === "runs-large") {
-    sentences.push("This size runs large against a standard US 4XL.");
+    sentences.push("This size runs large against a standard US XXXXL.");
   }
 
   return { tone, text: [lead, ...sentences].filter(Boolean).join(" ") };

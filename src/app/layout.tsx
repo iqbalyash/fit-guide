@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { Navbar } from "@/components/Navbar";
-import { SiteFooter } from "@/components/site-footer";
+import { Footer } from "@/components/Footer";
 import { UnitProvider } from "@/context/unit-context";
-import { siteName, siteUrl } from "@/lib/site";
+import { ogSiteName, siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -19,7 +19,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const description =
-  "XXXXL and 4XL size charts in inches and centimeters, with brand comparisons and a fit finder.";
+  "XXXXL size charts in inches and centimeters, with brand comparisons and a fit finder. Brands print the same tier as 4XL.";
 
 const websiteSchema = {
   "@context": "https://schema.org",
@@ -31,7 +31,7 @@ const websiteSchema = {
     },
     {
       "@type": "WebApplication",
-      name: siteName,
+      name: ogSiteName,
       url: siteUrl,
       applicationCategory: "LifestyleApplication",
       operatingSystem: "Web",
@@ -52,6 +52,9 @@ export const metadata: Metadata = {
     template: `%s | ${siteName}`,
   },
   description,
+  verification: {
+    google: "wJXz9me9QoGrcT83lZqmUReAlnA47dtwkaRFaqLgFnY",
+  },
   robots: {
     index: true,
     follow: true,
@@ -63,7 +66,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    siteName,
+    siteName: ogSiteName,
     url: siteUrl,
     title: siteName,
     description,
@@ -83,17 +86,23 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} h-full`}>
-      <body className="flex min-h-full flex-col bg-canvas font-sans text-ink antialiased">
+      <body className="relative flex min-h-full flex-col bg-[#0B1120] font-sans text-[#F8FAFC] antialiased">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 z-0 h-80 bg-[radial-gradient(ellipse_80%_45%_at_50%_-10%,rgba(99,102,241,0.16),transparent)]"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema).replace(/</g, "\\u003c") }}
         />
         <UnitProvider>
-          <Navbar />
-          <main className="mx-auto w-full max-w-5xl flex-1 px-4 pt-3 pb-8 sm:py-10">
-            {children}
-          </main>
-          <SiteFooter />
+          <div className="relative z-10 flex min-h-full flex-1 flex-col">
+            <Navbar />
+            <main className="mx-auto w-full max-w-5xl flex-1 px-4 pt-3 pb-8 sm:py-10">
+              {children}
+            </main>
+            <Footer />
+          </div>
         </UnitProvider>
       </body>
     </html>

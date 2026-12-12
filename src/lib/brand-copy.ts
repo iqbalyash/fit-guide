@@ -14,30 +14,18 @@ const fitLabel: Record<Fit, string> = {
   "asian-sizing": "Asian Sizing",
 };
 
-const measureLabels = [
-  ["chest", "Chest"],
-  ["waist", "Waist"],
-  ["hip", "Hip"],
-  ["length", "Length"],
-  ["sleeve", "Sleeve"],
-] as const;
-
 export function brandTitle(brand: Brand): string {
-  return `${brand.name} 4XL Size Chart`;
+  return `${brand.name} XXXXL Size Chart (4XL): Exact Measurements in Inches & CM`;
 }
 
 export function brandDescription(brand: Brand): string {
-  const published = measureLabels.flatMap(([key, label]) => {
-    const value = brand[key];
-    return value == null ? [] : [`${label.toLowerCase()} ${formatBoth(value)}`];
-  });
-  const measures =
-    published.length > 0
-      ? published.join(", ")
-      : "chest, waist, hip, length, and sleeve are not published";
-  const kind = brand.basis === "garment" ? "Finished garment" : "Body";
-  const note = brand.specialtyNote ? ` ${brand.specialtyNote}` : "";
-  return `${brand.name} 4XL size chart for the ${brand.product}. ${brand.sizeLabel}. ${kind} ${measures}. ${fitLabel[brand.fit]}.${note}`;
+  const lean =
+    brand.fit === "runs-small" || brand.fit === "asian-sizing"
+      ? "small"
+      : brand.fit === "runs-large"
+        ? "large"
+        : "true to size";
+  return `Check exact ${brand.name} XXXXL (4XL) chest, waist, and length measurements in inches and cm. See if ${brand.name} XXXXL clothing runs ${lean} before buying.`;
 }
 
 export function measurementAnswer(label: string, value: InchValue | null, basis: Brand["basis"]): string {
@@ -51,15 +39,15 @@ export function shrinkAlert(brand: Brand): string {
     const chest = brand.chest
       ? ` Published chest is ${formatBoth(brand.chest)}.`
       : " No shared chest is published.";
-    return `${brand.name} ${brand.sizeLabel} follows Asian sizing, which is smaller than a US 4XL.${chest} ${brand.shrinkage}`;
+    return `${brand.name} ${brand.sizeLabel} follows Asian sizing, which is smaller than a US XXXXL.${chest} ${brand.shrinkage}`;
   }
   if (brand.fit === "runs-small") {
     const chest = brand.chest ? ` Published chest is ${formatBoth(brand.chest)}.` : "";
-    return `${brand.name} ${brand.sizeLabel} runs small against a US 4XL.${chest} ${brand.shrinkage}`;
+    return `${brand.name} ${brand.sizeLabel} runs small against a US XXXXL.${chest} ${brand.shrinkage}`;
   }
   if (brand.fit === "runs-large") {
     const chest = brand.chest ? ` Published chest is ${formatBoth(brand.chest)}.` : "";
-    return `${brand.name} ${brand.sizeLabel} runs large against a standard US 4XL.${chest} ${brand.shrinkage}`;
+    return `${brand.name} ${brand.sizeLabel} runs large against a standard US XXXXL.${chest} ${brand.shrinkage}`;
   }
   if (/100%\s*cotton/i.test(brand.shrinkage) && brand.length) {
     const note = brand.shrinkage.replace(/^100%\s*cotton\.\s*/i, "");
@@ -79,19 +67,19 @@ export type FaqEntry = { question: string; answer: string };
 export function brandFaqs(brand: Brand): FaqEntry[] {
   return [
     {
-      question: `What is the ${brand.name} 4XL chest in inches and centimeters?`,
+      question: `What is the ${brand.name} XXXXL chest in inches and centimeters?`,
       answer: measurementAnswer("Chest", brand.chest, brand.basis),
     },
     {
-      question: `What is the ${brand.name} 4XL waist in inches and centimeters?`,
+      question: `What is the ${brand.name} XXXXL waist in inches and centimeters?`,
       answer: measurementAnswer("Waist", brand.waist, brand.basis),
     },
     {
-      question: `Does the ${brand.name} 4XL run small or use Chinese sizing?`,
-      answer: `${fitLabel[brand.fit]}. The published row is ${brand.sizeLabel} for the ${brand.product}. ${brand.fit === "asian-sizing" ? "Asian 4XL charts are smaller than a US 4XL." : brand.fit === "runs-small" ? "It runs small against a US 4XL." : brand.fit === "runs-large" ? "It runs large against a standard US 4XL." : "It tracks a standard US 4XL body or garment chart."}`,
+      question: `Does the ${brand.name} XXXXL run small or use Chinese sizing?`,
+      answer: `${fitLabel[brand.fit]}. The published tag is ${brand.sizeLabel} for the ${brand.product}. ${brand.fit === "asian-sizing" ? "Asian XXXXL charts are smaller than a US XXXXL." : brand.fit === "runs-small" ? "It runs small against a US XXXXL." : brand.fit === "runs-large" ? "It runs large against a standard US XXXXL." : "It tracks a standard US XXXXL body or garment chart. Brands often print that tier as 4XL."}`,
     },
     {
-      question: `Will the ${brand.name} 4XL shrink in length?`,
+      question: `Will the ${brand.name} XXXXL shrink in length?`,
       answer: shrinkAlert(brand),
     },
   ];
@@ -115,7 +103,7 @@ export function brandJsonLd(brand: Brand): { faq: unknown; app: unknown } {
     app: {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      name: `${siteName}: Will this ${brand.name} 4XL fit me?`,
+      name: `${siteName}: Will this ${brand.name} XXXXL fit me?`,
       url: `${siteUrl}/brands/${brand.id}`,
       applicationCategory: "LifestyleApplication",
       operatingSystem: "Web",
@@ -129,7 +117,7 @@ export function brandJsonLd(brand: Brand): { faq: unknown; app: unknown } {
         price: "0",
         priceCurrency: "USD",
       },
-      description: `Check a chest and waist against the published ${brand.name} 4XL chart. ${brandDescription(brand)}`,
+      description: brandDescription(brand),
     },
   };
 }

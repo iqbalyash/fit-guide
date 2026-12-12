@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { siteName, siteUrl } from "@/lib/site";
+import { ogSiteName, siteUrl } from "@/lib/site";
 
-const title = "Privacy Policy | 4XL Sizes";
+const title = "Privacy Policy | XXXXL Sizes (4XL)";
 const description =
-  "Read the Privacy Policy for 4XL Sizes (4xlsizes.com). Learn how calculator inputs, browser preferences, cookies, and analytics are handled.";
+  "Read the Privacy Policy for XXXXL Sizes (4xlsizes.com). Learn how calculator inputs, browser preferences, cookies, and analytics are handled.";
 const canonical = `${siteUrl}/privacy-policy`;
 
 export const metadata: Metadata = {
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     title,
     description,
     url: canonical,
-    siteName,
+    siteName: ogSiteName,
     type: "article",
   },
   twitter: {
@@ -29,7 +29,7 @@ const sections = [
   {
     title: "Information We Do Not Collect",
     paragraphs: [
-      "4XL Sizes does not ask you to create an account. We do not ask for your name, postal address, phone number, or payment details, and we do not keep a personal profile.",
+      "XXXXL Sizes does not ask you to create an account. We do not ask for your name, postal address, phone number, or payment details, and we do not keep a personal profile.",
       "Chest, waist, hip, length, and sleeve numbers you type into the Reverse Size Finder are used in your browser to compare a size. They are not sent to our server, not written to an account, and not saved to a personal profile.",
     ],
   },
@@ -51,7 +51,7 @@ const sections = [
   {
     title: "Third-Party Outbound Links",
     paragraphs: [
-      "Shop and search buttons leave 4XL Sizes and open a retailer or marketplace. Those sites have their own privacy notices, cookies, and advertising partners. Once you leave, their rules apply.",
+      "Shop and search buttons leave XXXXL Sizes and open a retailer or marketplace. Those sites have their own privacy notices, cookies, and advertising partners. Once you leave, their rules apply.",
       "A shopping link may be an affiliate link. A commission, if one is paid, does not change the chart or the fit result. Email links open your own mail program. We receive a message only if you send one.",
     ],
   },
@@ -59,14 +59,14 @@ const sections = [
     title: "Your Privacy Rights (GDPR & CCPA)",
     paragraphs: [
       "If you are in the European Economic Area, the United Kingdom, or a similar region, you may have the right to access, correct, delete, or restrict personal data, and to object to some processing. Where server logs are the only personal data involved, the basis for keeping them is the legitimate interest of operating and securing the site.",
-      "If you are a California resident, you may have the right to know, delete, and correct personal information, and to opt out of the sale or sharing of personal information. 4XL Sizes does not sell personal information and does not share it for cross-context behavioral advertising.",
+      "If you are a California resident, you may have the right to know, delete, and correct personal information, and to opt out of the sale or sharing of personal information. XXXXL Sizes does not sell personal information and does not share it for cross-context behavioral advertising.",
       "To make a request, email privacy@4xlsizes.com. We will respond within the time the applicable law requires. You may also lodge a complaint with your local data protection authority.",
     ],
   },
   {
     title: "Children's Privacy",
     paragraphs: [
-      "4XL Sizes is a shopping reference for adult clothing sizes. It is not directed at children under 16, and we do not knowingly collect personal information from children.",
+      "XXXXL Sizes is a shopping reference for adult clothing sizes. It is not directed at children under 16, and we do not knowingly collect personal information from children.",
       "If you believe a child has sent personal information to us, email privacy@4xlsizes.com and we will delete it.",
     ],
   },
@@ -87,15 +87,15 @@ const sections = [
 
 export default function PrivacyPolicyPage() {
   return (
-    <article className="prose prose-slate mx-auto max-w-3xl px-4 py-12">
+    <article className="prose prose-invert mx-auto max-w-3xl px-4 py-12 prose-headings:text-slate-50 prose-p:text-slate-400">
       <header className="not-prose grid gap-3">
-        <p className="w-fit rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-medium tracking-wide text-muted">
+        <p className="w-fit rounded-full border border-slate-700/80 bg-slate-800/80 px-2.5 py-1 text-[11px] font-medium tracking-wide text-muted">
           Last Updated: December 2026
         </p>
         <h1 className="text-xl font-semibold tracking-tight text-balance text-ink sm:text-2xl">Privacy Policy</h1>
       </header>
 
-      <aside className="not-prose mt-8 rounded-xl border border-indigo-200/80 bg-indigo-50/80 px-4 py-3 text-sm leading-6 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]">
+      <aside className="not-prose mt-8 rounded-xl border border-indigo-400/30 bg-indigo-500/10 px-4 py-3 text-sm leading-6 text-slate-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
         Summary: No account required. Measurements entered into our Reverse Size Finder are processed locally in
         your browser and are never saved to a personal profile.
       </aside>

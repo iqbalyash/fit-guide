@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useId, useState } from "react";
 import { useUnit } from "@/context/unit-context";
 import {
@@ -18,6 +19,11 @@ type Draft = {
   text: string;
   inches: number | null;
 };
+
+function isXxxxlMatch(gender: Gender, us: string): boolean {
+  if (gender === "men") return us === "54";
+  return us === "26" || us === "28";
+}
 
 const fitLabels: Record<FitName, string> = {
   tight: "Tight Fit",
@@ -60,7 +66,7 @@ function Segmented<T extends string>({
     <div
       role="group"
       aria-label={label}
-      className="grid grid-cols-2 rounded-lg border border-line bg-canvas p-0.5"
+      className="grid grid-cols-2 rounded-lg border border-slate-700/80 bg-slate-800/80 p-0.5"
     >
       {options.map((option) => {
         const active = option.value === value;
@@ -73,7 +79,7 @@ function Segmented<T extends string>({
             onClick={() => onChange(option.value)}
             className={
               active
-                ? "h-8 rounded-md bg-gradient-to-b from-indigo-500 to-indigo-600 px-2 text-[11px] font-semibold tracking-tight whitespace-nowrap text-white shadow-[0_1px_2px_rgba(15,23,42,0.2),inset_0_1px_0_rgba(255,255,255,0.25)] transition-all duration-200 ease-glide hover:from-indigo-500 hover:to-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                ? "h-8 rounded-md bg-gradient-to-b from-indigo-500 to-indigo-600 px-2 text-[11px] font-semibold tracking-tight whitespace-nowrap text-white shadow-[0_2px_10px_rgba(99,102,241,0.35),inset_0_1px_0_rgba(255,255,255,0.2)] transition-all duration-200 ease-glide hover:from-indigo-400 hover:to-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 : "h-8 rounded-md px-2 text-[11px] font-semibold tracking-tight whitespace-nowrap text-muted transition-colors duration-200 ease-glide hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             }
           >
@@ -114,7 +120,7 @@ export function ReverseSizeFinder() {
     <section
       id="reverse-size-finder"
       aria-label="Reverse size finder"
-      className="relative min-h-[26rem] w-full min-w-0 max-w-lg scroll-mt-24 rounded-xl border border-slate-200/80 bg-white/95 shadow-[0_8px_30px_rgb(15,23,42,0.04)] ring-1 ring-inset ring-white"
+      className="relative min-h-[26rem] w-full min-w-0 max-w-lg scroll-mt-24 rounded-xl border border-slate-800/90 bg-[#111827]/90 shadow-[0_12px_36px_rgba(2,6,23,0.45)] ring-1 ring-inset ring-white/[0.06]"
     >
       <div className="grid gap-2 p-3">
         <div className="flex items-baseline justify-between gap-3">
@@ -141,12 +147,20 @@ export function ReverseSizeFinder() {
           ]}
         />
 
-        <div className="min-h-8">
+        <div className="grid min-h-8 gap-1">
           {mode === "flat" ? (
             <p id={easeId} className="text-[11px] leading-4 text-muted">
               {chestLabel} ×2 − {easeText} ease. Waist ×2.
             </p>
           ) : null}
+          <p className="text-[11px] leading-4 text-muted">
+            <Link
+              href="/how-to-measure"
+              className="underline decoration-slate-600 underline-offset-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              Not sure where to measure? Follow our flat garment measuring guide.
+            </Link>
+          </p>
         </div>
 
         <div className="grid min-w-0 grid-cols-2 gap-2">
@@ -167,8 +181,12 @@ export function ReverseSizeFinder() {
           />
         </div>
 
-        <div className="min-h-28 rounded-lg border border-line bg-canvas px-2.5 py-2">
-          <dl className="grid grid-cols-4 gap-1 text-center">
+        <div className="min-h-28 rounded-lg border border-slate-700/80 bg-slate-800/80 px-2.5 py-2">
+          <p className="text-center text-[11px] font-semibold tracking-tight text-ink">Your XXXXL Fit Result</p>
+          {match && isXxxxlMatch(gender, match.us) ? (
+            <p className="mt-1 text-center text-[11px] leading-4 text-muted">Matches US XXXXL (4XL)</p>
+          ) : null}
+          <dl className="mt-2 grid grid-cols-4 gap-1 text-center">
             {standards.map((standard) => (
               <div key={standard.key} className="min-w-0">
                 <dt className="text-[10px] font-medium uppercase tracking-wide text-muted">
@@ -216,7 +234,7 @@ export function ReverseSizeFinder() {
               role="status"
               className="mt-2 rounded-md bg-warn px-2 py-1 text-center text-[11px] font-semibold leading-4 text-ink"
             >
-              Outside standard Asian 4XL charts.
+              Outside standard Asian XXXXL charts.
             </p>
           ) : null}
         </div>
@@ -243,7 +261,7 @@ function LengthField({
   return (
     <label className="grid min-w-0 gap-1">
       <span className="text-[11px] font-medium text-muted">{label}</span>
-      <span className="flex h-9 min-w-0 items-center rounded-lg border border-line bg-canvas focus-within:ring-2 focus-within:ring-accent">
+      <span className="flex h-9 min-w-0 items-center rounded-lg border border-slate-700/80 bg-slate-800/80 focus-within:border-indigo-400 focus-within:ring-2 focus-within:ring-indigo-500/25">
         <input
           value={text}
           placeholder={placeholder}
@@ -251,7 +269,7 @@ function LengthField({
           inputMode="decimal"
           autoComplete="off"
           aria-describedby={describedBy}
-          className="h-full min-w-0 flex-1 bg-transparent px-2.5 font-mono text-sm tabular-nums tracking-tight text-ink outline-none placeholder:text-muted/60"
+          className="h-full min-w-0 flex-1 bg-transparent px-2.5 font-mono text-sm tabular-nums tracking-tight text-slate-100 outline-none placeholder:text-slate-400"
         />
         <span className="pr-2 font-mono text-[10px] uppercase text-muted">{unit}</span>
       </span>

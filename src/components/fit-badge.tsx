@@ -3,19 +3,19 @@ import type { Fit } from "@/lib/sizes";
 const badges: Record<Fit, { label: string; className: string }> = {
   "true-to-size": {
     label: "True to Size",
-    className: "border border-emerald-200/80 bg-emerald-50/90 text-emerald-700",
+    className: "border border-emerald-500/30 bg-emerald-500/15 text-emerald-300",
   },
   "runs-small": {
     label: "Runs Small",
-    className: "border border-amber-200/80 bg-amber-50/90 text-amber-800",
+    className: "border border-amber-500/30 bg-amber-500/15 text-amber-300",
   },
   "runs-large": {
     label: "Runs Large",
-    className: "border border-indigo-200/80 bg-indigo-50/90 text-indigo-700",
+    className: "border border-sky-500/30 bg-sky-500/15 text-sky-300",
   },
   "asian-sizing": {
     label: "Asian Sizing",
-    className: "border border-amber-200/80 bg-amber-50/90 text-amber-800",
+    className: "border border-amber-500/30 bg-amber-500/15 text-amber-300",
   },
 };
 
@@ -24,7 +24,7 @@ export function FitBadge({ fit }: { fit: Fit }) {
 
   return (
     <span
-      className={`inline-flex items-center whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-semibold tracking-tight shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] ${badge.className}`}
+      className={`inline-flex items-center whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-semibold tracking-tight shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] ${badge.className}`}
     >
       {badge.label}
     </span>

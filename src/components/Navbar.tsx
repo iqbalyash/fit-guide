@@ -18,22 +18,22 @@ const units: { value: Unit; label: string }[] = [
 ];
 
 const glossy =
-  "bg-gradient-to-b from-indigo-500 to-indigo-600 shadow-[0_1px_2px_rgba(15,23,42,0.2),inset_0_1px_0_rgba(255,255,255,0.25)]";
+  "bg-gradient-to-b from-indigo-500 to-indigo-600 text-white shadow-[0_2px_10px_rgba(99,102,241,0.35),inset_0_1px_0_rgba(255,255,255,0.2)]";
 
 export function Navbar() {
   const { unit, setUnit } = useUnit();
   const [, startTransition] = useTransition();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/70 bg-white/80 shadow-[0_1px_3px_rgba(15,23,42,0.03)] backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-slate-800/80 bg-[#0B1120]/80 shadow-[0_8px_24px_rgba(2,6,23,0.35)] backdrop-blur-xl">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-500/30 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-400/30 to-transparent"
       />
       <div className="mx-auto grid h-16 w-full max-w-5xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-3 sm:gap-4 sm:px-4">
         <Link
           href="/"
-          aria-label="Fit Guide"
+          aria-label="XXXXL Size Guide"
           className="flex min-w-0 items-center gap-2 rounded-md text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           <Image
@@ -45,14 +45,14 @@ export function Navbar() {
             unoptimized
             className="size-7 shrink-0 rounded-lg shadow-sm shadow-indigo-500/25"
           />
-          <span className="hidden truncate text-sm font-semibold tracking-tight sm:inline">Fit Guide</span>
+          <span className="hidden truncate text-sm font-semibold tracking-tight sm:inline">XXXXL Sizes</span>
         </Link>
         <nav aria-label="Primary" className="flex items-center justify-center gap-0.5 overflow-x-auto sm:gap-1">
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="shrink-0 rounded-md px-1 py-1 text-[11px] font-medium whitespace-nowrap text-slate-600 transition-colors duration-200 ease-glide hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-2.5 sm:text-[13px]"
+              className="shrink-0 rounded-md px-1 py-1 text-[11px] font-medium whitespace-nowrap text-slate-300 transition-colors duration-200 ease-glide hover:text-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-2.5 sm:text-[13px]"
             >
               {link.label}
             </Link>
@@ -61,7 +61,7 @@ export function Navbar() {
         <div
           role="group"
           aria-label="Measurement unit"
-          className="relative inline-grid h-8 min-w-[4.75rem] shrink-0 grid-cols-2 rounded-full border border-slate-200/80 bg-slate-100/80 p-0.5"
+          className="relative inline-grid h-8 min-w-[4.75rem] shrink-0 grid-cols-2 rounded-full border border-slate-700/70 bg-slate-800/90 p-0.5"
         >
           <span
             aria-hidden="true"
@@ -80,7 +80,7 @@ export function Navbar() {
                 className={
                   active
                     ? "relative z-10 h-7 rounded-full px-2 text-[11px] font-semibold tracking-wide text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                    : "relative z-10 h-7 rounded-full px-2 text-[11px] font-semibold tracking-wide text-slate-500 transition-colors duration-200 ease-glide hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    : "relative z-10 h-7 rounded-full px-2 text-[11px] font-semibold tracking-wide text-slate-400 transition-colors duration-200 ease-glide hover:text-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 }
               >
                 {option.label}

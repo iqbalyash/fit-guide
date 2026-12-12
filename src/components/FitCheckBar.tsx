@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { useUnit } from "@/context/unit-context";
 import type { InchValue } from "@/data/brands";
@@ -80,14 +81,25 @@ export function FitCheckBar({
     <section
       id="fit-check"
       aria-labelledby="fit-check-heading"
-      className="scroll-mt-24 rounded-xl border border-slate-200/80 bg-white/95 p-3 shadow-[0_8px_30px_rgb(15,23,42,0.04)] ring-1 ring-inset ring-white sm:p-4"
+      className="scroll-mt-24 rounded-xl border border-slate-800/90 bg-[#111827]/90 p-3 shadow-[0_12px_36px_rgba(2,6,23,0.45)] ring-1 ring-inset ring-white/[0.06] sm:p-4"
     >
       <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-md">
           <h2 id="fit-check-heading" className="scroll-mt-24 text-base font-semibold tracking-tight text-ink">
-            Will this {name} 4XL fit me?
+            Will this {name} XXXXL fit me?
           </h2>
           <p className="mt-1 text-xs leading-5 text-muted">{helper}</p>
+          <p className="mt-2 text-xs leading-5 text-muted">
+            Compare these specs against our{" "}
+            <Link href="/#conversion-chart" className="font-medium text-ink underline decoration-slate-600 underline-offset-2 hover:decoration-indigo-400">
+              master XXXXL size chart
+            </Link>{" "}
+            or test your exact body measurements in the{" "}
+            <Link href="/#reverse-size-finder" className="font-medium text-ink underline decoration-slate-600 underline-offset-2 hover:decoration-indigo-400">
+              XXXXL Reverse Size Finder
+            </Link>
+            .
+          </p>
         </div>
         <div className="grid grid-cols-2 gap-3 lg:w-[28rem]">
           <ChartField
@@ -122,11 +134,11 @@ export function FitCheckBar({
     </section>
     <div className="fixed inset-x-4 bottom-4 z-40 md:hidden">
       <div className="grid gap-2 rounded-2xl border border-white/10 bg-slate-900/90 p-3 text-white shadow-2xl backdrop-blur-xl">
-        <p className="text-sm font-medium leading-5">Will this {name} 4XL fit me?</p>
+        <p className="text-sm font-medium leading-5">Will this {name} XXXXL fit me?</p>
         <div className="grid grid-cols-2 gap-2">
           <a
             href="#fit-check"
-            className="inline-flex h-9 items-center justify-center rounded-lg bg-gradient-to-b from-indigo-500 to-indigo-600 px-2 text-center text-[11px] font-semibold text-white shadow-[0_1px_2px_rgba(15,23,42,0.2),inset_0_1px_0_rgba(255,255,255,0.25)]"
+            className="inline-flex h-9 items-center justify-center rounded-lg bg-gradient-to-b from-indigo-500 to-indigo-600 px-2 text-center text-[11px] font-semibold text-white shadow-[0_2px_10px_rgba(99,102,241,0.35),inset_0_1px_0_rgba(255,255,255,0.2)] hover:from-indigo-400 hover:to-indigo-600"
           >
             Jump to Fit Check
           </a>
@@ -137,7 +149,7 @@ export function FitCheckBar({
               rel="noopener noreferrer"
               className="inline-flex h-9 items-center justify-center rounded-lg border border-white/15 bg-white/10 px-2 text-center text-[11px] font-semibold text-white"
             >
-              Check 4XL Stock
+              Check XXXXL Stock
             </a>
           ) : null}
         </div>
@@ -171,8 +183,8 @@ function ChartField({
       <label className="mt-2 grid gap-1">
         <span className="sr-only">Your {label.toLowerCase()}</span>
         <span
-          className={`flex h-9 min-w-0 items-center overflow-hidden rounded-lg border border-line bg-canvas ${
-            published ? "focus-within:ring-2 focus-within:ring-accent" : "opacity-60"
+          className={`flex h-9 min-w-0 items-center overflow-hidden rounded-lg border border-slate-700/80 bg-slate-800/80 ${
+            published ? "focus-within:border-indigo-400 focus-within:ring-2 focus-within:ring-indigo-500/25" : "opacity-60"
           }`}
         >
           <input
@@ -183,7 +195,7 @@ function ChartField({
             autoComplete="off"
             disabled={!published}
             aria-label={`Your ${label.toLowerCase()}, starting from the ${label.toLowerCase()} on this chart`}
-            className="h-full min-w-0 flex-1 bg-transparent px-2.5 font-mono text-sm tabular-nums tracking-tight text-ink outline-none placeholder:text-muted/60 disabled:cursor-not-allowed"
+            className="h-full min-w-0 flex-1 bg-transparent px-2.5 font-mono text-sm tabular-nums tracking-tight text-slate-100 outline-none placeholder:text-slate-400 disabled:cursor-not-allowed"
           />
           <span className="pr-2 font-mono text-[10px] uppercase text-muted">{unit}</span>
         </span>

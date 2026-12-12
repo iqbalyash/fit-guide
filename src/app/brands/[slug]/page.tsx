@@ -5,10 +5,19 @@ import { FitBadge } from "@/components/fit-badge";
 import { FitCheckBar } from "@/components/FitCheckBar";
 import { GarmentDiagrams } from "@/components/GarmentDiagrams";
 import { JsonLd } from "@/components/JsonLd";
-import { getBrand, brands, measurementKind, sizeLabelList, type Brand, type InchValue } from "@/data/brands";
+import {
+  brandCategories,
+  getBrand,
+  brands,
+  measurementKind,
+  sizeLabelList,
+  type Brand,
+  type BrandCategory,
+  type InchValue,
+} from "@/data/brands";
 import { formatChart } from "@/lib/brand-fit";
 import { brandDescription, brandFaqs, brandJsonLd, brandTitle, shrinkAlert } from "@/lib/brand-copy";
-import { siteName, siteUrl } from "@/lib/site";
+import { ogSiteName, siteName, siteUrl } from "@/lib/site";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -44,7 +53,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: socialTitle,
       description,
       url: canonical,
-      siteName,
+      siteName: ogSiteName,
       type: "website",
     },
     twitter: {
@@ -63,27 +72,66 @@ export default async function BrandPage({ params }: PageProps) {
   const schema = brandJsonLd(brand);
   const faqs = brandFaqs(brand);
   const alert = shrinkAlert(brand);
+  const categoryName = brandCategories.find((item) => item.id === brand.category)?.label ?? brand.category;
+  const chartLabel = brand.chartType ?? (brand.basis === "body" ? "Body Measurement" : "Garment Measurement");
+  const garmentChart = measurementKind(brand) === "Garment";
+  const peers = similarBrands(brand);
 
   return (
     <>
       <JsonLd data={schema.faq} />
       <JsonLd data={schema.app} />
+      <JsonLd data={breadcrumbSchema(brand, categoryName)} />
       <article className="grid gap-4 pb-28 md:pb-0">
         <header className="grid gap-2">
-          <Link
-            href="/#brand-comparison"
-            className="w-fit text-xs font-medium text-muted underline-offset-2 hover:text-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            All brands
-          </Link>
+          <nav aria-label="Breadcrumb">
+            <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
+              <li>
+                <Link href="/" className={crumbLink}>
+                  XXXXL Size Chart (Home)
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li>
+                <Link href="/#brand-charts" className={crumbLink}>
+                  {categoryName}
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page" className="font-medium text-ink">
+                {brand.name} XXXXL Measurements
+              </li>
+            </ol>
+          </nav>
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-xl font-semibold tracking-tight text-ink">{brand.name} 4XL size chart</h1>
+            <h1 className="text-xl font-semibold tracking-tight text-ink">
+              {brand.name} XXXXL Size Chart & Actual Measurements (4XL)
+            </h1>
             <FitBadge fit={brand.fit} />
           </div>
-          <p className="text-sm text-muted">
-            {sizeLabelList(brand).join(" / ")} · {measurementKind(brand)} · {brand.product}
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
+            <span>
+              {sizeLabelList(brand).join(" / ")} · {brand.product}
+            </span>
+            <span className="inline-flex items-center rounded-full border border-slate-700/80 bg-slate-800/80 px-2 py-0.5 text-[11px] font-semibold tracking-tight text-ink">
+              {chartLabel}
+            </span>
+            <Link href={garmentChart ? "/how-to-measure#flat-method-heading" : "/how-to-measure#body-method-heading"} className={crumbLink}>
+              {garmentChart ? "How to take flat garment measurements ->" : "How to take body measurements ->"}
+            </Link>
           </p>
           {brand.specialtyNote ? <p className="max-w-3xl text-sm leading-6 text-ink">{brand.specialtyNote}</p> : null}
+          <p className="max-w-3xl text-sm leading-6 text-muted">
+            Compare these specs against our{" "}
+            <Link href="/#conversion-chart" className={crumbLink}>
+              master XXXXL size chart
+            </Link>{" "}
+            or test your exact body measurements in the{" "}
+            <Link href="/#reverse-size-finder" className={crumbLink}>
+              XXXXL Reverse Size Finder
+            </Link>
+            .
+          </p>
         </header>
 
         <FitCheckBar
@@ -95,7 +143,7 @@ export default async function BrandPage({ params }: PageProps) {
           stockUrl={brand.searchUrl}
         />
 
-        <aside className="rounded-xl border border-warn bg-warn/15 px-3 py-3 sm:px-4">
+        <aside className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-3 sm:px-4">
           <h2 className="text-sm font-semibold tracking-tight text-ink">Fit and shrinkage</h2>
           <p className="mt-1 text-sm leading-6 text-ink">{alert}</p>
         </aside>
@@ -106,7 +154,7 @@ export default async function BrandPage({ params }: PageProps) {
           </h2>
           <table className="mt-2 w-full border-collapse text-left">
             <caption className="sr-only">
-              {brand.name} 4XL measurements in inches and centimeters
+              {brand.name} XXXXL measurements in inches and centimeters. The printed tag is {brand.sizeLabel}.
             </caption>
             <thead>
               <tr className="text-[11px] font-medium uppercase tracking-wide text-muted">
@@ -155,6 +203,31 @@ export default async function BrandPage({ params }: PageProps) {
           </dl>
         </section>
 
+        <section aria-labelledby="similar-brands-heading" className="grid gap-3">
+          <h2 id="similar-brands-heading" className="scroll-mt-24 text-sm font-semibold tracking-tight text-ink">
+            Compare Similar XXXXL Brands
+          </h2>
+          <ul className="grid gap-3 sm:grid-cols-3">
+            {peers.map((peer) => (
+              <li key={peer.id}>
+                <Link
+                  href={`/brands/${peer.id}`}
+                  className="grid h-full gap-2 rounded-xl border border-slate-800/90 bg-[#111827]/90 p-4 shadow-[0_12px_36px_rgba(2,6,23,0.45)] ring-1 ring-inset ring-white/[0.06] transition-all duration-200 ease-glide hover:-translate-y-0.5 hover:border-indigo-400/40 hover:shadow-[0_16px_40px_rgba(99,102,241,0.16)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  <span className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-sm font-semibold tracking-tight text-ink">{peer.name}</span>
+                    <FitBadge fit={peer.fit} />
+                  </span>
+                  <span className="font-mono text-[13px] tabular-nums tracking-tight text-muted">
+                    {peer.category === "plus-size" ? "Bust" : "Chest"} {formatChart(peer.chest, "in")}
+                    {peer.chest == null ? "" : " in"}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <footer className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <p className="max-w-xl text-xs leading-5 text-muted">{brand.source}</p>
           <a
@@ -163,12 +236,55 @@ export default async function BrandPage({ params }: PageProps) {
             rel="noopener noreferrer"
             className="w-fit text-sm font-semibold text-accent underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            Shop {brand.name} 4XL
+            Shop {brand.name} XXXXL
           </a>
         </footer>
       </article>
     </>
   );
+}
+
+const crumbLink =
+  "font-medium text-ink underline decoration-slate-600 underline-offset-2 hover:decoration-indigo-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+
+const similarPools: Record<BrandCategory, BrandCategory[]> = {
+  "big-tall": ["big-tall", "basics"],
+  "plus-size": ["plus-size"],
+  basics: ["basics"],
+  sportswear: ["sportswear"],
+  "high-street": ["high-street", "fast-fashion"],
+  "fast-fashion": ["fast-fashion", "high-street"],
+  regional: ["regional", "fast-fashion"],
+};
+
+function similarBrands(brand: Brand): Brand[] {
+  const picked: Brand[] = [];
+  for (const category of similarPools[brand.category]) {
+    for (const candidate of brands) {
+      if (candidate.id === brand.id || candidate.category !== category) continue;
+      if (picked.some((item) => item.id === candidate.id)) continue;
+      picked.push(candidate);
+      if (picked.length === 3) return picked;
+    }
+  }
+  return picked;
+}
+
+function breadcrumbSchema(brand: Brand, categoryName: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "XXXXL Size Chart (Home)", item: `${siteUrl}/` },
+      { "@type": "ListItem", position: 2, name: categoryName, item: `${siteUrl}/#brand-charts` },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: `${brand.name} XXXXL Measurements`,
+        item: `${siteUrl}/brands/${brand.id}`,
+      },
+    ],
+  };
 }
 
 function MeasureText({ value, unit }: { value: InchValue | null; unit: "in" | "cm" }) {

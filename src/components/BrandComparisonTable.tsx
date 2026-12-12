@@ -18,13 +18,13 @@ import {
 const compareLimit = 3;
 
 const glossyActive =
-  "bg-gradient-to-b from-indigo-500 to-indigo-600 text-white shadow-[0_1px_2px_rgba(15,23,42,0.2),inset_0_1px_0_rgba(255,255,255,0.25)] hover:from-indigo-500 hover:to-indigo-700";
+  "bg-gradient-to-b from-indigo-500 to-indigo-600 text-white shadow-[0_2px_10px_rgba(99,102,241,0.35),inset_0_1px_0_rgba(255,255,255,0.2)] hover:from-indigo-400 hover:to-indigo-600";
 
 const stickyHead =
-  "sticky top-16 z-30 border-b border-slate-200 bg-slate-50/90 font-medium backdrop-blur-md";
+  "sticky top-16 z-30 border-b border-slate-700/80 bg-[#131C31]/95 text-slate-300 font-medium backdrop-blur-md";
 
 const rowHover =
-  "transition-all duration-200 ease-glide hover:-translate-y-0.5 hover:border-indigo-300/80 hover:shadow-[0_12px_32px_rgba(79,70,229,0.08)]";
+  "transition-all duration-200 ease-glide hover:-translate-y-0.5 hover:border-indigo-400/40 hover:shadow-[0_16px_40px_rgba(99,102,241,0.16)]";
 
 const metrics: { key: keyof Pick<Brand, "chest" | "waist" | "hip" | "length" | "sleeve">; label: string }[] =
   [
@@ -101,9 +101,9 @@ export function BrandComparisonTable() {
   }
 
   return (
-    <section className="rounded-xl border border-slate-200/80 bg-white/95 shadow-[0_8px_30px_rgb(15,23,42,0.04)] ring-1 ring-inset ring-white">
+    <section className="rounded-xl border border-slate-800/90 bg-[#111827]/90 shadow-[0_12px_36px_rgba(2,6,23,0.45)] ring-1 ring-inset ring-white/[0.06]">
       <div className="flex items-baseline justify-between gap-3 border-b border-line px-4 py-3">
-        <p className="text-sm font-semibold tracking-tight">4XL brand comparison</p>
+        <p className="text-sm font-semibold tracking-tight">XXXXL brand comparison</p>
         <p className="font-mono text-[11px] uppercase tracking-wide text-muted">{unit}</p>
       </div>
 
@@ -115,7 +115,7 @@ export function BrandComparisonTable() {
             type="search"
             placeholder="Search brands"
             aria-label="Search brands"
-            className="h-9 rounded-lg border border-line bg-canvas px-3 text-sm text-ink outline-none placeholder:text-muted/70 focus:ring-2 focus:ring-accent"
+            className="h-9 rounded-lg border border-slate-700/80 bg-slate-800/80 px-3 text-sm text-slate-100 outline-none placeholder:text-slate-400 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/25"
           />
           <div className="flex min-w-0 gap-1 overflow-x-auto" role="group" aria-label="Brand category">
             {brandCategories.map((option) => {
@@ -129,7 +129,7 @@ export function BrandComparisonTable() {
                     className={
                     active
                       ? `h-8 shrink-0 rounded-full px-3 text-[11px] font-semibold whitespace-nowrap transition-all duration-200 ease-glide focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${glossyActive}`
-                      : "h-8 shrink-0 rounded-full border border-line bg-canvas px-3 text-[11px] font-semibold whitespace-nowrap text-muted transition-colors duration-200 ease-glide hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                      : "h-8 shrink-0 rounded-full border border-slate-700/80 bg-slate-800/80 px-3 text-[11px] font-semibold whitespace-nowrap text-slate-300 transition-colors duration-200 ease-glide hover:text-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   }
                 >
                   {option.label}
@@ -145,7 +145,7 @@ export function BrandComparisonTable() {
         </p>
 
         {selectedBrands.length > 0 ? (
-          <div className="compare-drawer overflow-x-auto rounded-lg border border-slate-200/80 bg-white shadow-[0_8px_30px_rgb(15,23,42,0.04)]">
+          <div className="compare-drawer overflow-x-auto rounded-lg border border-slate-800/90 bg-[#111827]/90 shadow-[0_12px_36px_rgba(2,6,23,0.45)]">
             <table className="w-full min-w-[36rem] border-collapse text-left">
               <caption className="sr-only">Side-by-side comparison of selected brands</caption>
               <thead>
@@ -246,7 +246,7 @@ export function BrandComparisonTable() {
             <div className="hidden lg:block">
               <table className="w-full border-separate border-spacing-0 text-left">
                 <caption className="sr-only">
-                  4XL measurements by brand. Lengths use the unit selected in the header.
+                  XXXXL measurements by brand. Lengths use the unit selected in the header. Tags may read 4XL.
                 </caption>
                 <thead>
                   <tr className="text-[11px] font-medium uppercase tracking-wide text-muted">
@@ -340,10 +340,10 @@ function BrandIdentity({ brand, className }: { brand: Brand; className?: string 
     <span className={className ?? "block"}>
       <BrandLink brand={brand} />
       <span className="mt-1 flex flex-wrap gap-1">
-        <span className="inline-flex items-center rounded-full bg-canvas px-2 py-0.5 text-[10px] font-semibold tracking-tight text-ink ring-1 ring-line">
+        <span className="inline-flex items-center rounded-full bg-slate-800/80 px-2 py-0.5 text-[10px] font-semibold tracking-tight text-slate-100 ring-1 ring-slate-700/80">
           {measurementKind(brand)}
         </span>
-        <span className="inline-flex items-center rounded-full bg-canvas px-2 py-0.5 text-[10px] font-semibold tracking-tight text-ink ring-1 ring-line">
+        <span className="inline-flex items-center rounded-full bg-slate-800/80 px-2 py-0.5 text-[10px] font-semibold tracking-tight text-slate-100 ring-1 ring-slate-700/80">
           {sizeLabelList(brand).join(" / ")}
         </span>
       </span>
@@ -397,7 +397,7 @@ function ShopLink({ brand }: { brand: Brand }) {
       rel="noopener noreferrer"
       className="text-[11px] font-semibold text-accent underline-offset-2 hover:underline"
     >
-      4XL search
+      XXXXL search
     </a>
   );
 }

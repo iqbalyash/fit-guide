@@ -74,8 +74,8 @@ function FlatGarment({
       />
       <path
         d="M95 62c0-14 50-14 50 0l43-16 22 36-32 20-10-20v138H72V82L62 102 30 82l22-36 43 16z"
-        fill="#F8FAFC"
-        stroke="#94A3B8"
+        fill="#1E293B"
+        stroke="#CBD5E1"
         strokeWidth="1.75"
         strokeLinejoin="round"
       />
@@ -86,7 +86,7 @@ function FlatGarment({
         x={measure === "length" ? 158 : 120}
         y={measure === "chest" ? 100 : measure === "waist" ? 156 : 140}
         textAnchor={measure === "length" ? "start" : "middle"}
-        fill="#4F46E5"
+        fill="#818CF8"
         fontSize="13"
         fontFamily="var(--font-inter), sans-serif"
         fontWeight="600"
@@ -99,7 +99,7 @@ function FlatGarment({
 
 function Across({ y }: { y: number }) {
   return (
-    <g stroke="#4F46E5" strokeWidth="1.75" strokeLinecap="round">
+    <g stroke="#818CF8" strokeWidth="1.75" strokeLinecap="round">
       <line x1="72" y1={y} x2="168" y2={y} />
       <line x1="72" y1={y - 7} x2="72" y2={y + 7} />
       <line x1="168" y1={y - 7} x2="168" y2={y + 7} />
@@ -109,7 +109,7 @@ function Across({ y }: { y: number }) {
 
 function Down() {
   return (
-    <g stroke="#4F46E5" strokeWidth="1.75" strokeLinecap="round">
+    <g stroke="#818CF8" strokeWidth="1.75" strokeLinecap="round">
       <line x1="150" y1="62" x2="150" y2="220" />
       <line x1="143" y1="62" x2="157" y2="62" />
       <line x1="143" y1="220" x2="157" y2="220" />

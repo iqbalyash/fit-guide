@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BodyTapeSVG, FlatGarmentSVG } from "@/components/MeasurementDiagram";
 import { FLAT_CHEST_EASE_INCHES } from "@/lib/reverse-size";
-import { siteName, siteUrl } from "@/lib/site";
+import { ogSiteName, siteName, siteUrl } from "@/lib/site";
 
-const title = "How to Measure for XXXXL (4XL) Clothing: Flat Garment vs. Body Tape";
+const title = "How to Measure for XXXXL Clothing: Flat Garment vs. Body Tape";
 const description =
-  "Learn how to measure a flat shirt (pit-to-pit x 2) or take accurate body measurements for 4XL clothing. Avoid sizing mistakes with step-by-step diagrams.";
+  "Learn how to measure a flat shirt (pit-to-pit x 2) or take accurate body measurements for XXXXL clothing. Avoid sizing mistakes with step-by-step diagrams.";
 const canonical = `${siteUrl}/how-to-measure`;
 
 export const metadata: Metadata = {
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     title: `${title} | ${siteName}`,
     description,
     url: canonical,
-    siteName,
+    siteName: ogSiteName,
     type: "article",
   },
   twitter: {
@@ -39,6 +39,9 @@ const bodySteps = [
   "Stand straight with feet together, shoulders relaxed, and arms a few inches away from your sides. Breathe normally.",
   "Keep the tape level and snug all the way around. It should not pinch, sag, or twist.",
 ];
+
+const textLink =
+  "font-medium text-ink underline decoration-slate-600 underline-offset-2 hover:decoration-indigo-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 const comparison = [
   {
@@ -71,13 +74,16 @@ export default function HowToMeasurePage() {
         <p className="mt-2 text-sm leading-6 text-muted">
           Every brand chart on this site states whether its numbers are garment measurements or body measurements.
           Garment measurements describe a finished shirt. Body measurements describe the person that size is cut for.
-          Measure the same way the chart was made. A 4XL label can be several inches off when those two methods get
-          mixed.
+          Measure the same way the chart was made. An XXXXL label, often printed 4XL, can be several inches off when
+          those two methods get mixed. A <Link href="/brands/gildan" className={textLink}>Gildan XXXXL</Link> tee, a{" "}
+          <Link href="/brands/carhartt" className={textLink}>Carhartt XXXXL</Link> work shirt, and a{" "}
+          <Link href="/brands/polo-ralph-lauren" className={textLink}>Polo Ralph Lauren</Link> 4XB/4XT each publish a
+          different chart.
         </p>
       </header>
 
       <div className="grid items-stretch gap-4 lg:grid-cols-2">
-        <section aria-labelledby="flat-method-heading" className="grid content-start gap-4 rounded-xl border border-slate-200/80 bg-white/95 p-4 shadow-[0_8px_30px_rgb(15,23,42,0.04)] ring-1 ring-inset ring-white transition-all duration-200 ease-glide hover:-translate-y-0.5 hover:border-indigo-300/80 hover:shadow-[0_12px_32px_rgba(79,70,229,0.08)] sm:p-5">
+        <section aria-labelledby="flat-method-heading" className="grid content-start gap-4 rounded-xl border border-slate-800/90 bg-[#111827]/90 p-4 shadow-[0_12px_36px_rgba(2,6,23,0.45)] ring-1 ring-inset ring-white/[0.06] transition-all duration-200 ease-glide hover:-translate-y-0.5 hover:border-indigo-400/40 hover:shadow-[0_16px_40px_rgba(99,102,241,0.16)] sm:p-5">
           <div>
             <h2 id="flat-method-heading" className="scroll-mt-24 text-base font-semibold tracking-tight text-ink">
               Method 1: Flat Garment Method
@@ -110,8 +116,8 @@ export default function HowToMeasurePage() {
               <h3 className="text-sm font-semibold tracking-tight text-ink">Collar-to-Hem Length</h3>
               <p className="mt-1 text-sm leading-6 text-muted">
                 Start at the high point shoulder, where the collar meets the shoulder seam. Measure straight down to
-                the bottom hem. Do not angle out to the side seam. A standard US 4XL tee for men is often about 33 to 34
-                inches here, and brand length still varies.
+                the bottom hem. Do not angle out to the side seam. A standard US XXXXL tee for men is often about 33 to
+                34 inches here, and length still varies by brand.
               </p>
             </div>
             <div>
@@ -123,17 +129,20 @@ export default function HowToMeasurePage() {
               </p>
             </div>
           </div>
-          <div className="rounded-lg border border-accent/30 bg-accent/5 p-3">
+          <div className="rounded-lg border border-indigo-400/30 bg-indigo-500/10 p-3">
             <p className="text-sm font-semibold tracking-tight text-ink">How Our Calculator Uses Flat Measurements</p>
             <p className="mt-1 text-sm leading-6 text-muted">
-              When you select Flat Shirt Measurements in our Reverse Size Finder, we automatically double your
-              pit-to-pit width and subtract {FLAT_CHEST_EASE_INCHES} inches (10 cm) of ease allowance to estimate your
-              actual body chest size. Flat waist measurements are doubled without subtracting ease.
+              When you select Flat Shirt Measurements in the{" "}
+              <Link href="/#reverse-size-finder" className={textLink}>XXXXL Reverse Size Finder</Link>, we automatically
+              double your pit-to-pit width and subtract {FLAT_CHEST_EASE_INCHES} inches (10 cm) of ease allowance to
+              estimate your actual body chest size. Flat waist measurements are doubled without subtracting ease.
+              Compare that result with the{" "}
+              <Link href="/#conversion-chart" className={textLink}>master XXXXL conversion chart</Link>.
             </p>
           </div>
         </section>
 
-        <section aria-labelledby="body-method-heading" className="grid content-start gap-4 rounded-xl border border-slate-200/80 bg-white/95 p-4 shadow-[0_8px_30px_rgb(15,23,42,0.04)] ring-1 ring-inset ring-white transition-all duration-200 ease-glide hover:-translate-y-0.5 hover:border-indigo-300/80 hover:shadow-[0_12px_32px_rgba(79,70,229,0.08)] sm:p-5">
+        <section aria-labelledby="body-method-heading" className="grid content-start gap-4 rounded-xl border border-slate-800/90 bg-[#111827]/90 p-4 shadow-[0_12px_36px_rgba(2,6,23,0.45)] ring-1 ring-inset ring-white/[0.06] transition-all duration-200 ease-glide hover:-translate-y-0.5 hover:border-indigo-400/40 hover:shadow-[0_16px_40px_rgba(99,102,241,0.16)] sm:p-5">
           <div>
             <h2 id="body-method-heading" className="scroll-mt-24 text-base font-semibold tracking-tight text-ink">
               Method 2: Body Tape Method
@@ -158,8 +167,8 @@ export default function HowToMeasurePage() {
               <h3 className="text-sm font-semibold tracking-tight text-ink">Fullest Chest / Bust</h3>
               <p className="mt-1 text-sm leading-6 text-muted">
                 Wrap the tape under the arms, across the shoulder blades, and over the fullest part of the chest or
-                bust. Keep it level. Do not flex or take a deep breath. For US menswear, a 4XL body chest is often
-                about 54 to 58 inches. A US 4X bust is often about 50 to 54 inches.
+                bust. Keep it level. Do not flex or take a deep breath. For US menswear, an XXXXL body chest is often
+                about 54 to 58 inches. A US XXXXL bust, often tagged 4X, is often about 50 to 54 inches.
               </p>
             </div>
             <div>
@@ -185,7 +194,7 @@ export default function HowToMeasurePage() {
         <h2 id="compare-methods-heading" className="scroll-mt-24 text-base font-semibold tracking-tight text-balance text-ink">
           Quick Comparison: Flat Garment vs. Body Tape Method
         </h2>
-        <div className="overflow-hidden rounded-xl border border-slate-200/80 bg-white/95 shadow-[0_8px_30px_rgb(15,23,42,0.04)] ring-1 ring-inset ring-white">
+        <div className="overflow-hidden rounded-xl border border-slate-800/90 bg-[#111827]/90 shadow-[0_12px_36px_rgba(2,6,23,0.45)] ring-1 ring-inset ring-white/[0.06]">
           <ul className="divide-y divide-line md:hidden">
             {comparison.map((row) => (
               <li key={row.aspect} className="grid gap-2 px-4 py-3">
@@ -240,13 +249,13 @@ export default function HowToMeasurePage() {
 
       <div className="grid justify-items-start gap-3">
         <p className="max-w-2xl text-sm leading-6 text-muted">
-          Enter the chest and waist you just measured to see the US, UK, EU, and Asian 4XL match.
+          Enter the chest and waist you just measured to see the US, UK, EU, and Asian XXXXL fit.
         </p>
         <Link
           href="/#reverse-size-finder"
-          className="inline-flex h-10 w-full items-center justify-center rounded-lg bg-gradient-to-b from-indigo-500 to-indigo-600 px-4 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(15,23,42,0.2),inset_0_1px_0_rgba(255,255,255,0.25)] transition-all duration-200 ease-glide hover:from-indigo-500 hover:to-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:w-auto"
+          className="inline-flex h-10 w-full items-center justify-center rounded-lg bg-gradient-to-b from-indigo-500 to-indigo-600 px-4 text-sm font-semibold text-white shadow-[0_2px_10px_rgba(99,102,241,0.35),inset_0_1px_0_rgba(255,255,255,0.2)] transition-all duration-200 ease-glide hover:from-indigo-400 hover:to-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:w-auto"
         >
-          Test Your Measurements in the 4XL Fit Finder -&gt;
+          Test Your Measurements in the XXXXL Fit Finder -&gt;
         </Link>
       </div>
     </article>

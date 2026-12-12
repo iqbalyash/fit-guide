@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { FLAT_CHEST_EASE_INCHES } from "@/lib/reverse-size";
-import { siteName, siteUrl } from "@/lib/site";
+import { ogSiteName, siteUrl } from "@/lib/site";
 
-const title = "Sizing & Affiliate Disclaimer | 4XL Sizes";
+const title = "Sizing & Affiliate Disclaimer | XXXXL Sizes (4XL)";
 const description =
-  "Read the sizing accuracy, trademark, and affiliate disclosure disclaimer for 4XL Sizes (4xlsizes.com).";
+  "Read the sizing accuracy, trademark, and affiliate disclosure disclaimer for XXXXL Sizes (4xlsizes.com).";
 const canonical = `${siteUrl}/disclaimer`;
 
 export const metadata: Metadata = {
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     title,
     description,
     url: canonical,
-    siteName,
+    siteName: ogSiteName,
     type: "article",
   },
   twitter: {
@@ -29,7 +29,7 @@ const sections = [
   {
     title: "Sizing Variations & Manufacturing Tolerances",
     paragraphs: [
-      "A 4XL label is not one body. US workwear, athletic cuts, plus-size scales, and marketplace listings can share that label and still differ by several inches.",
+      "An XXXXL label is not one body. US workwear, athletic cuts, plus-size scales, and marketplace listings can share that label, often printed 4XL, and still differ by several inches.",
       "Even inside one brand, a finished garment can vary from the published chart. Dye lots, fabric, and the factory sewing the piece all move the measurement. Treat every chart here as a published reference, then check the size table on the product page before you buy.",
     ],
   },
@@ -43,22 +43,22 @@ const sections = [
   {
     title: "No Affiliation with Listed Brands",
     paragraphs: [
-      "Brand names, logos, and size labels belong to their owners. 4XL Sizes uses them only to identify whose published chart a row came from.",
+      "Brand names, logos, and size labels belong to their owners. XXXXL Sizes uses them only to identify whose published chart a row came from.",
       "Listing a brand does not mean that brand sponsors, endorses, or reviews this site. Charts are transcribed from public size guides and can be updated when a brand publishes a new table.",
     ],
   },
   {
     title: "Outbound Shopping & Affiliate Disclosure",
     paragraphs: [
-      "Shop and search links leave 4XL Sizes and open a pre-filtered 4XL, or closest published size, result on a retailer or marketplace. The product you land on is sold by that store, not by this site.",
-      "Some of those outbound links may be affiliate links. If you buy through one, 4XL Sizes may earn a commission. That commission does not change the measurements on the chart, the fit verdict, or the price you pay.",
+      "Shop and search links leave XXXXL Sizes and open a pre-filtered XXXXL result, or the closest published tag such as 4XL, on a retailer or marketplace. The product you land on is sold by that store, not by this site.",
+      "Some of those outbound links may be affiliate links. If you buy through one, XXXXL Sizes may earn a commission. That commission does not change the measurements on the chart, the fit verdict, or the price you pay.",
     ],
   },
   {
     title: "Limitation of Liability",
     paragraphs: [
       "The charts, notes, and fit finder are information tools. They are not a warranty of fit, fabric, color, or availability. You are responsible for the order you place, including items a store marks non-returnable.",
-      "To the fullest extent allowed by law, 4XL Sizes is not liable for a purchase, a return cost, or a size that does not match what you expected after you relied on this site.",
+      "To the fullest extent allowed by law, XXXXL Sizes is not liable for a purchase, a return cost, or a size that does not match what you expected after you relied on this site.",
     ],
   },
 ] as const;
@@ -67,7 +67,7 @@ export default function DisclaimerPage() {
   return (
     <article className="mx-auto grid w-full max-w-3xl gap-10 px-4 py-12">
       <header className="grid gap-3">
-        <p className="w-fit rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-medium tracking-wide text-muted">
+        <p className="w-fit rounded-full border border-slate-700/80 bg-slate-800/80 px-2.5 py-1 text-[11px] font-medium tracking-wide text-muted">
           Last Updated: December 2026
         </p>
         <h1 className="text-xl font-semibold tracking-tight text-balance text-ink sm:text-2xl">
@@ -75,7 +75,7 @@ export default function DisclaimerPage() {
         </h1>
       </header>
 
-      <aside className="rounded-xl border border-amber-200/80 bg-amber-50/90 px-4 py-3 text-sm leading-6 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]">
+      <aside className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm leading-6 text-amber-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
         Apparel manufacturing tolerances typically vary by 0.5 to 1 inch. Verify the retailer product chart before
         you order a non-returnable item.
       </aside>

@@ -29,7 +29,7 @@ export function FlatGarmentSVG({ className }: { className?: string }) {
         desc="Flat t-shirt. A dashed line 1 inch below the armholes is labeled 1, pit-to-pit, multiplied by 2 equals chest. A vertical dashed line from the high point shoulder to the hem is labeled 2, collar to hem length. A dotted line across the midsection is labeled 3, flat waist, multiplied by 2."
       />
       <defs>
-        <ArrowMarker id="flat-arrow" color="#4F46E5" />
+        <ArrowMarker id="flat-arrow" color="#818CF8" />
       </defs>
       <TeeShirt />
       <line
@@ -38,7 +38,7 @@ export function FlatGarmentSVG({ className }: { className?: string }) {
         x2="260"
         y2="126"
         fill="none"
-        stroke="#4F46E5"
+        stroke="#818CF8"
         strokeWidth="1.75"
         strokeDasharray="5 3.5"
         strokeLinecap="round"
@@ -51,7 +51,7 @@ export function FlatGarmentSVG({ className }: { className?: string }) {
         x2="210"
         y2="306"
         fill="none"
-        stroke="#4F46E5"
+        stroke="#818CF8"
         strokeWidth="1.75"
         strokeDasharray="5 3.5"
         strokeLinecap="round"
@@ -64,7 +64,7 @@ export function FlatGarmentSVG({ className }: { className?: string }) {
         x2="252"
         y2="210"
         fill="none"
-        stroke="#4F46E5"
+        stroke="#818CF8"
         strokeWidth="1.35"
         strokeDasharray="1.2 3.4"
         strokeLinecap="round"
@@ -82,9 +82,9 @@ export function FlatGarmentSVG({ className }: { className?: string }) {
 
 export function BodyTapeSVG({ className }: { className?: string }) {
   const tapes = [
-    { cy: 172, rx: 52, ry: 11, color: "#4F46E5" },
-    { cy: 218, rx: 42, ry: 9, color: "#4F46E5" },
-    { cy: 286, rx: 64, ry: 11, color: "#334155" },
+    { cy: 172, rx: 52, ry: 11, color: "#818CF8" },
+    { cy: 218, rx: 42, ry: 9, color: "#818CF8" },
+    { cy: 286, rx: 64, ry: 11, color: "#94A3B8" },
   ] as const;
 
   return (
@@ -107,7 +107,7 @@ export function BodyTapeSVG({ className }: { className?: string }) {
       {tapes.map((tape) => (
         <TapeArc key={`front-${tape.cy}`} cx={180} {...tape} side="front" />
       ))}
-      <circle cx="180" cy="240" r="2.4" fill="#334155" />
+      <circle cx="180" cy="240" r="2.4" fill="#94A3B8" />
       <NumberBadge n={1} x={246} y={160} />
       <NumberBadge n={2} x={236} y={204} />
       <NumberBadge n={3} x={250} y={274} />
@@ -120,8 +120,8 @@ function TeeShirt() {
   return (
     <g strokeLinejoin="round" strokeLinecap="round">
       <path
-        fill="#FFFFFF"
-        stroke="#0F172A"
+        fill="#1E293B"
+        stroke="#CBD5E1"
         strokeWidth="1.75"
         fillRule="evenodd"
         d="M150 60 C150 44 210 44 210 60 L252 78 Q322 58 334 80 Q344 100 326 118 L292 128 L260 114 L260 306 L100 306 L100 114 L68 128 L34 118 Q16 100 26 80 Q38 58 108 78 Z M162 64 C162 80 198 80 198 64 C198 54 162 54 162 64 Z"
@@ -157,7 +157,7 @@ function Torso() {
   ];
   const right = left.map(([x, y]) => [360 - x, y] as const).reverse();
   return (
-    <g fill="#FFFFFF" stroke="#0F172A" strokeWidth="1.75" strokeLinejoin="round" strokeLinecap="round">
+    <g fill="#1E293B" stroke="#CBD5E1" strokeWidth="1.75" strokeLinejoin="round" strokeLinecap="round">
       <path d={smoothClosed([...left, ...right])} />
       <circle cx="180" cy="48" r="24" />
     </g>
@@ -213,7 +213,7 @@ function TapeArc({
   }
   return (
     <g fill="none" strokeLinecap="round">
-      <path d={d} stroke="#FFFFFF" strokeWidth="6.5" />
+      <path d={d} stroke="#CBD5E1" strokeWidth="6.5" />
       <path d={d} stroke={color} strokeWidth="3" />
     </g>
   );
@@ -239,12 +239,12 @@ function ArrowMarker({ id, color }: { id: string; color: string }) {
 function NumberBadge({ n, x, y }: { n: number; x: number; y: number }) {
   return (
     <g transform={`translate(${x} ${y})`}>
-      <rect width="16" height="16" rx="4" fill="#F59E0B" />
+      <rect width="16" height="16" rx="4" fill="#818CF8" />
       <text
         x="8"
         y="12"
         textAnchor="middle"
-        fill="#0F172A"
+        fill="#F8FAFC"
         fontSize="10"
         fontWeight="700"
         fontFamily={mono}
@@ -261,8 +261,8 @@ function CalloutLegend({ items, y }: { items: readonly string[]; y: number }) {
     <g>
       {items.map((item, index) => (
         <g key={item} transform={`translate(8 ${y + index * 34})`}>
-          <rect width="344" height="28" rx="6" fill="#FFFBEB" stroke="#F59E0B" />
-          <text x="10" y="18" fill="#0F172A" fontSize="11" fontFamily={mono} className="font-mono">
+          <rect width="344" height="28" rx="6" fill="#1E293B" stroke="#818CF8" />
+          <text x="10" y="18" fill="#F8FAFC" fontSize="11" fontFamily={mono} className="font-mono">
             {item}
           </text>
         </g>
