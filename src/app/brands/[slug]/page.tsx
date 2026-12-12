@@ -31,11 +31,7 @@ const rows: { key: keyof Pick<Brand, "chest" | "waist" | "hip" | "length" | "sle
   { key: "sleeve", label: "Sleeve" },
 ];
 
-export function generateStaticParams() {
-  return brands.map((brand) => ({ slug: brand.id }));
-}
-
-export const dynamicParams = false;
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
