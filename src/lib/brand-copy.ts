@@ -1,18 +1,10 @@
-import type { Brand, InchValue } from "@/data/brands";
+import type { Brand } from "@/data/brands";
 import { formatBoth } from "@/lib/brand-fit";
 import { siteName, siteUrl } from "@/lib/site";
-import type { Fit } from "@/lib/sizes";
 
 function isCotton(shrinkage: string): boolean {
   return /cotton/i.test(shrinkage) && !/than cotton/i.test(shrinkage);
 }
-
-const fitLabel: Record<Fit, string> = {
-  "true-to-size": "True to Size",
-  "runs-small": "Runs Small",
-  "runs-large": "Runs Large",
-  "asian-sizing": "Asian Sizing",
-};
 
 export function brandTitle(brand: Brand): string {
   return `${brand.name} XXXXL Size Chart (4XL): Exact Measurements in Inches & CM`;
@@ -26,12 +18,6 @@ export function brandDescription(brand: Brand): string {
         ? "large"
         : "true to size";
   return `Check exact ${brand.name} XXXXL (4XL) chest, waist, and length measurements in inches and cm. See if ${brand.name} XXXXL clothing runs ${lean} before buying.`;
-}
-
-export function measurementAnswer(label: string, value: InchValue | null, basis: Brand["basis"]): string {
-  if (value == null) return `${label} is not published for this size.`;
-  const kind = basis === "garment" ? "Finished garment" : "Body";
-  return `${kind} ${label.toLowerCase()} is ${formatBoth(value)}.`;
 }
 
 export function shrinkAlert(brand: Brand): string {
@@ -65,24 +51,7 @@ export function shrinkAlert(brand: Brand): string {
 export type FaqEntry = { question: string; answer: string };
 
 export function brandFaqs(brand: Brand): FaqEntry[] {
-  return [
-    {
-      question: `What is the ${brand.name} XXXXL chest in inches and centimeters?`,
-      answer: measurementAnswer("Chest", brand.chest, brand.basis),
-    },
-    {
-      question: `What is the ${brand.name} XXXXL waist in inches and centimeters?`,
-      answer: measurementAnswer("Waist", brand.waist, brand.basis),
-    },
-    {
-      question: `Does the ${brand.name} XXXXL run small or use Chinese sizing?`,
-      answer: `${fitLabel[brand.fit]}. The published tag is ${brand.sizeLabel} for the ${brand.product}. ${brand.fit === "asian-sizing" ? "Asian XXXXL charts are smaller than a US XXXXL." : brand.fit === "runs-small" ? "It runs small against a US XXXXL." : brand.fit === "runs-large" ? "It runs large against a standard US XXXXL." : "It tracks a standard US XXXXL body or garment chart. Brands often print that tier as 4XL."}`,
-    },
-    {
-      question: `Will the ${brand.name} XXXXL shrink in length?`,
-      answer: shrinkAlert(brand),
-    },
-  ];
+  return brand.brandFaqs;
 }
 
 export function brandJsonLd(brand: Brand): { faq: unknown; app: unknown } {

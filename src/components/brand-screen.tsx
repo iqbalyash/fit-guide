@@ -5,6 +5,8 @@ import { FitBadge } from "@/components/fit-badge";
 import { FitCheckBar } from "@/components/FitCheckBar";
 import { GarmentDiagrams } from "@/components/GarmentDiagrams";
 import { JsonLd } from "@/components/JsonLd";
+import { SizeProgressionTable } from "@/components/size-progression-table";
+import { StyleComparisonTable } from "@/components/style-comparison-table";
 import {
   brandCategories,
   getBrand,
@@ -76,7 +78,7 @@ export function BrandScreen({ slug }: { slug: string }) {
             <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
               <li>
                 <Link href="/" className={crumbLink}>
-                  XXXXL Size Chart (Home)
+                  XXXXL Size Chart & Fit Finder
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
@@ -130,6 +132,42 @@ export function BrandScreen({ slug }: { slug: string }) {
           waist={brand.waist}
           stockUrl={brand.searchUrl}
         />
+
+        <SizeProgressionTable
+          rows={brand.sizeProgression}
+          chestLabel={brand.category === "plus-size" || brand.id === "plussize-pk" ? "Bust" : "Chest"}
+        />
+
+        {brand.styleComparison && brand.styleComparison.length > 0 ? (
+          <StyleComparisonTable rows={brand.styleComparison} />
+        ) : null}
+
+        <section aria-labelledby="popular-styles-heading" className="rounded-xl border border-slate-800/90 bg-[#111827]/90 p-4 shadow-[0_12px_36px_rgba(2,6,23,0.45)] ring-1 ring-inset ring-white/[0.06]">
+          <h2 id="popular-styles-heading" className="scroll-mt-24 text-sm font-semibold tracking-tight text-ink">
+            Popular {brand.name} Models & Style Notes
+          </h2>
+          <ul className="mt-3 grid gap-2">
+            {brand.popularStyles.map((style) => (
+              <li key={style} className="text-sm leading-6 text-slate-200">
+                {style}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-sm leading-6 text-muted">{brand.fabricAndShrinkage}</p>
+        </section>
+
+        <section aria-labelledby="fit-narrative-heading" className="rounded-xl border border-slate-800/90 bg-[#111827]/90 p-4 shadow-[0_12px_36px_rgba(2,6,23,0.45)] ring-1 ring-inset ring-white/[0.06]">
+          <h2 id="fit-narrative-heading" className="scroll-mt-24 text-sm font-semibold tracking-tight text-ink">
+            {brand.name} XXXXL (4XL) Fit & Cut Analysis
+          </h2>
+          <div className="mt-3 grid gap-3">
+            {brand.fitNarrative.split("\n\n").map((paragraph) => (
+              <p key={paragraph.slice(0, 48)} className="text-sm leading-6 text-slate-300">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        </section>
 
         <aside className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-3 sm:px-4">
           <h2 className="text-sm font-semibold tracking-tight text-ink">Fit and shrinkage</h2>
@@ -263,7 +301,7 @@ function breadcrumbSchema(brand: Brand, categoryName: string) {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "XXXXL Size Chart (Home)", item: `${siteUrl}/` },
+      { "@type": "ListItem", position: 1, name: "XXXXL Size Chart & Fit Finder", item: siteUrl },
       { "@type": "ListItem", position: 2, name: categoryName, item: `${siteUrl}/#brand-charts` },
       {
         "@type": "ListItem",

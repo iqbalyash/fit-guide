@@ -1,3 +1,4 @@
+import { editorialById } from "@/data/brand-editorial";
 import type { Fit } from "@/lib/sizes";
 
 export type BrandCategory =
@@ -12,6 +13,34 @@ export type BrandCategory =
 export type ChartType = "Body Measurement" | "Garment Measurement";
 
 export type InchValue = number | { min: number; max: number };
+
+export type SizeTier = {
+  label: string;
+  chestOrBustInches: InchValue | null;
+  waistInches: InchValue | null;
+  hipInches?: InchValue | null;
+  lengthInches?: InchValue | null;
+  /** Center-back sleeve when the spec sheet publishes one. */
+  sleeveLengthInches?: InchValue | null;
+  /** Point-to-point shoulder. Null when the sheet does not print it. */
+  shoulderWidthInches?: InchValue | null;
+  /** The XXXXL / 4XL row this page is about. */
+  highlight?: boolean;
+};
+
+/** One 4XL style on a brand's published spec sheet. Lengths are inches. */
+export type StyleComparison = {
+  style: string;
+  flatChestWidthInches: InchValue | null;
+  bodyLengthInches: InchValue | null;
+  sleeveLengthInches: InchValue | null;
+  fabricWeight: string;
+};
+
+export type BrandFaq = {
+  question: string;
+  answer: string;
+};
 
 /**
  * Published 4XL / largest-size charts, in inches.
@@ -37,6 +66,12 @@ export type Brand = {
   shrinkage: string;
   searchUrl: string;
   source: string;
+  sizeProgression: SizeTier[];
+  popularStyles: string[];
+  fabricAndShrinkage: string;
+  fitNarrative: string;
+  brandFaqs: BrandFaq[];
+  styleComparison?: StyleComparison[];
 };
 
 export const brandCategories: { id: "all" | BrandCategory; label: string }[] = [
@@ -59,7 +94,12 @@ export function measurementKind(brand: Brand): "Body" | "Garment" {
   return chart === "Garment Measurement" ? "Garment" : "Body";
 }
 
-export const brands: Brand[] = [
+type BrandChart = Omit<
+  Brand,
+  "sizeProgression" | "popularStyles" | "fabricAndShrinkage" | "fitNarrative" | "brandFaqs"
+>;
+
+const brandRecords: BrandChart[] = [
   {
     id: "gildan",
     name: "Gildan",
@@ -75,7 +115,31 @@ export const brands: Brand[] = [
     fit: "true-to-size",
     shrinkage: "100% cotton. Dry on low or medium. High heat shrinks the body.",
     searchUrl: "https://www.amazon.com/s?k=Gildan+Heavy+Cotton+4XL",
-    source: "SanMar spec sheet for Gildan 5000. Chest is the flat 30 in width doubled.",
+    source:
+      "SanMar spec sheets. The 5000 chest is the flat 30 in width doubled, and the sleeve is center-back. The style table uses the current 5000, 64000, and 18500 4XL rows. Shoulder width is not on those sheets.",
+    styleComparison: [
+      {
+        style: "5000 Heavy Cotton Tee",
+        flatChestWidthInches: 30,
+        bodyLengthInches: 34,
+        sleeveLengthInches: 23.625,
+        fabricWeight: "5.3 oz/yd²",
+      },
+      {
+        style: "64000 Softstyle Tee",
+        flatChestWidthInches: 30,
+        bodyLengthInches: 34,
+        sleeveLengthInches: 23.875,
+        fabricWeight: "4.5 oz/yd²",
+      },
+      {
+        style: "18500 Heavy Blend Hoodie",
+        flatChestWidthInches: 32,
+        bodyLengthInches: 33,
+        sleeveLengthInches: 39,
+        fabricWeight: "8 oz/yd²",
+      },
+    ],
   },
   {
     id: "carhartt",
@@ -137,13 +201,13 @@ export const brands: Brand[] = [
     basis: "body",
     chest: { min: 57, max: 61 },
     waist: { min: 53, max: 57 },
-    hip: null,
+    hip: { min: 55, max: 59 },
     length: null,
     sleeve: null,
     fit: "true-to-size",
     shrinkage: "Cotton and Powerblend fleece can shrink on high heat. Dry low.",
     searchUrl: "https://www.champion.com/search?q=4XL",
-    source: "Champion big and tall tops guide. Hip is not on the tops chart.",
+    source: "Champion big and tall tops guide. 4XL chest 57–61, waist 53–57, hip 55–59.",
   },
   {
     id: "hanes",
@@ -154,13 +218,13 @@ export const brands: Brand[] = [
     basis: "body",
     chest: { min: 58, max: 60 },
     waist: { min: 55, max: 58 },
-    hip: null,
+    hip: { min: 55, max: 57 },
     length: null,
     sleeve: null,
     fit: "true-to-size",
     shrinkage: "Heavy cotton tees shrink on the first hot dry. Wash cold.",
     searchUrl: "https://www.hanes.com/search?q=4XL",
-    source: "Hanes men's apparel chart published by Target. 4XL chest 58–60, waist 55–58.",
+    source: "Hanes men's chart published by Target. 4XL chest 58–60, waist 55–58, hip 55–57.",
   },
   {
     id: "fruit-of-the-loom",
@@ -429,22 +493,22 @@ export const brands: Brand[] = [
     id: "woman-within",
     name: "Woman Within",
     category: "plus-size",
-    sizeLabel: "4X / 30/32",
-    sizeLabels: ["4X", "30/32"],
+    sizeLabel: "4X / 34/36",
+    sizeLabels: ["4X", "34/36"],
     chartType: "Body Measurement",
-    specialtyNote: "Vanity plus-size scale runs 1 size larger than standard US 4X charts.",
+    specialtyNote: "Current 4X is 34W/36W and runs larger than a standard US 4X.",
     product: "Women's plus (bust)",
     basis: "body",
-    chest: { min: 56, max: 62 },
-    waist: { min: 51, max: 55.5 },
-    hip: { min: 58, max: 64 },
+    chest: { min: 61, max: 63 },
+    waist: { min: 55, max: 57 },
+    hip: { min: 63, max: 65 },
     length: null,
     sleeve: null,
     fit: "runs-large",
     shrinkage: "Vanity plus scale. The chest column is the bust. Check the care label.",
     searchUrl: "https://www.womanwithin.com/search?q=4X",
     source:
-      "Woman Within 4X / 30/32 body chart. Bust 56–62 in, waist 51–55.5 in, hip 58–64 in. The scale runs about one size larger than a standard US 4X. Length and sleeve are not on this row.",
+      "Woman Within size guide. 4X / 34W/36W bust 61–63 in, waist 55–57 in, hip 63–65 in. 30/32 is 3X. Length is not on this row.",
   },
   {
     id: "eloquii",
@@ -456,16 +520,16 @@ export const brands: Brand[] = [
     specialtyNote: "Tailored contemporary plus-size fit.",
     product: "Women's plus (bust)",
     basis: "body",
-    chest: { min: 55, max: 57 },
-    waist: { min: 49, max: 51 },
-    hip: { min: 58, max: 60 },
+    chest: { min: 56, max: 61 },
+    waist: { min: 50, max: 55 },
+    hip: { min: 59, max: 64 },
     length: null,
     sleeve: null,
     fit: "true-to-size",
     shrinkage: "Contemporary plus fit. The chest column is the bust. Check the care label.",
     searchUrl: "https://www.eloquii.com/search?q=4X",
     source:
-      "Eloquii 4X / 26/28 body chart. Bust 55–57 in, waist 49–51 in, hip 58–60 in. Length and sleeve are not on this row.",
+      "Eloquii size chart. 4X combines 26 and 28: bust 56–61 in, waist 50–55 in, hip 59–64 in. Length is not on this row.",
   },
   {
     id: "bella-canvas",
@@ -518,15 +582,15 @@ export const brands: Brand[] = [
     specialtyNote: "Athletic retail blank; size up if you prefer a loose fit.",
     product: "3600 tee",
     basis: "garment",
-    chest: 58,
+    chest: 60,
     waist: null,
     hip: null,
-    length: 33,
+    length: 34,
     sleeve: null,
     fit: "runs-small",
     shrinkage: "Athletic blank. Size up for a loose fit. Check the care label.",
     searchUrl: "https://www.nextlevelapparel.com/collections/3600",
-    source: "Next Level 3600 garment chart. 4XL flat chest width 29 in (58 in circumference), length 33 in. Waist, hip, and sleeve are not on this row.",
+    source: "Next Level 3600 garment chart. 4XL flat chest width 30 in (60 in circumference), length 34 in. Waist and hip are not on this row.",
   },
   {
     id: "port-and-company",
@@ -562,12 +626,12 @@ export const brands: Brand[] = [
     chest: 60,
     waist: null,
     hip: null,
-    length: 33,
+    length: 34,
     sleeve: null,
     fit: "true-to-size",
     shrinkage: "50/50 cotton-poly. Resists vertical shrinkage.",
     searchUrl: "https://www.jerzees.com/",
-    source: "Jerzees 29MR garment chart. 4XL flat chest width 30 in (60 in circumference), length 33 in. Waist, hip, and sleeve are not on this row.",
+    source: "Jerzees 29MR garment chart. 4XL flat chest width 30 in (60 in circumference), length 34 in. Waist and hip are not on this row.",
   },
   {
     id: "columbia",
@@ -581,14 +645,14 @@ export const brands: Brand[] = [
     basis: "body",
     chest: { min: 58, max: 60 },
     waist: { min: 51, max: 53 },
-    hip: null,
+    hip: { min: 53.5, max: 56 },
     length: null,
     sleeve: 39,
     fit: "true-to-size",
     shrinkage: "Outdoor layering cut. The 39 in sleeve is the 4XLT. Check the care label.",
     searchUrl: "https://www.columbia.com/search?q=4X",
     source:
-      "Columbia body chart. 4X chest 58–60 in, waist 51–53 in. 4XLT sleeve is 39 in. Hip and shirt length are not on this row.",
+      "Columbia body chart. 4X chest 58–60 in, waist 51–53 in, hip 53.5–56 in. 4XLT sleeve is 39 in.",
   },
   {
     id: "under-armour",
@@ -597,19 +661,19 @@ export const brands: Brand[] = [
     sizeLabel: "4XL",
     sizeLabels: ["4XL"],
     chartType: "Body Measurement",
-    specialtyNote: "Athletic taper runs roughly 2 inches trimmer than Carhartt or Columbia.",
+    specialtyNote: "US tops chart. The athletic cut is closer than a work shirt at the same chest.",
     product: "Athletic tops",
     basis: "body",
-    chest: { min: 54, max: 56 },
-    waist: { min: 48, max: 50 },
+    chest: { min: 56, max: 60 },
+    waist: { min: 50, max: 54.5 },
     hip: null,
     length: null,
     sleeve: null,
-    fit: "runs-small",
+    fit: "true-to-size",
     shrinkage: "Athletic taper. Check the care label.",
     searchUrl: "https://www.underarmour.com/en-us/search?q=4XL",
     source:
-      "Under Armour 4XL body chart. Chest 54–56 in, waist 48–50 in, about 2 inches trimmer than Carhartt or Columbia. Hip, length, and sleeve are not on this row.",
+      "Under Armour US men's tops chart. 4XL chest 56–60 in, waist 50–54.5 in. Hip and shirt length are not on this row.",
   },
   {
     id: "the-north-face",
@@ -621,15 +685,15 @@ export const brands: Brand[] = [
     specialtyNote: "Standard outdoor outerwear fit.",
     product: "Outerwear",
     basis: "body",
-    chest: { min: 56, max: 58 },
-    waist: { min: 50, max: 52 },
-    hip: null,
+    chest: { min: 58, max: 60 },
+    waist: { min: 53, max: 56 },
+    hip: { min: 58.5, max: 60.5 },
     length: null,
     sleeve: null,
     fit: "true-to-size",
     shrinkage: "Outdoor outerwear. Check the care label.",
     searchUrl: "https://www.thenorthface.com/en-us/search?q=4XL",
-    source: "The North Face 4XL body chart. Chest 56–58 in, waist 50–52 in. Hip, length, and sleeve are not on this row.",
+    source: "The North Face extended size chart. 4X chest 58–60 in, hip 58.5–60.5 in. Pants waist for 4X is 53–56 in.",
   },
   {
     id: "levis",
@@ -641,15 +705,15 @@ export const brands: Brand[] = [
     specialtyNote: "Classic American denim and trucker jacket proportions.",
     product: "Big & Tall",
     basis: "body",
-    chest: { min: 56, max: 58 },
-    waist: { min: 50, max: 52 },
-    hip: null,
+    chest: { min: 54, max: 56 },
+    waist: { min: 48, max: 50 },
+    hip: { min: 54, max: 56 },
     length: null,
     sleeve: null,
     fit: "true-to-size",
     shrinkage: "Denim and trucker proportions. Check the care label.",
     searchUrl: "https://www.levi.com/US/en_US/search?q=4XL",
-    source: "Levi's Big & Tall body chart. 4XL chest 56–58 in, waist 50–52 in. Hip, length, and sleeve are not on this row.",
+    source: "Levi's Big & Tall tops chart. 4XL chest 54–56 in, waist 48–50 in, seat 54–56 in.",
   },
   {
     id: "wrangler",
@@ -661,15 +725,15 @@ export const brands: Brand[] = [
     specialtyNote: "Relaxed workwear cut with extra shoulder mobility.",
     product: "Big & Tall",
     basis: "body",
-    chest: { min: 58, max: 60 },
-    waist: { min: 52, max: 54 },
+    chest: { min: 61, max: 63 },
+    waist: { min: 53, max: 55 },
     hip: null,
     length: null,
     sleeve: null,
     fit: "true-to-size",
     shrinkage: "Relaxed workwear cut. Check the care label.",
     searchUrl: "https://www.wrangler.com/search?q=4XL",
-    source: "Wrangler Big & Tall body chart. 4XL chest 58–60 in, waist 52–54 in. Hip, length, and sleeve are not on this row.",
+    source: "Wrangler big tops chart. 4X chest 61–63 in, waist 53–55 in. Hip and shirt length are not on this row.",
   },
   {
     id: "old-navy",
@@ -702,16 +766,16 @@ export const brands: Brand[] = [
     specialtyNote: "Reliable US big and tall / plus-size staple sizing.",
     product: "Goodfellow and Ava & Viv",
     basis: "body",
-    chest: { min: 56, max: 58 },
-    waist: { min: 50, max: 52 },
-    hip: null,
+    chest: { min: 58, max: 60 },
+    waist: { min: 55, max: 58 },
+    hip: { min: 54, max: 56 },
     length: null,
     sleeve: null,
     fit: "true-to-size",
-    shrinkage: "Goodfellow and Ava & Viv. Check the care label.",
+    shrinkage: "Goodfellow big chart. Ava & Viv is a separate women's chart. Check the care label.",
     searchUrl: "https://www.target.com/s?searchTerm=4XL",
     source:
-      "Target Goodfellow 4XL and Ava & Viv 4X body chart. Chest 56–58 in, waist 50–52 in. Hip, length, and sleeve are not on this row.",
+      "Target Goodfellow big chart. 4XL chest 58–60 in, waist 55–58 in, hip 54–56 in. Ava & Viv 4X is a separate women's chart.",
   },
   {
     id: "marks-and-spencer",
@@ -723,15 +787,15 @@ export const brands: Brand[] = [
     specialtyNote: "Standard UK high-street 4XL benchmark.",
     product: "UK high street",
     basis: "body",
-    chest: { min: 56, max: 58 },
-    waist: { min: 50, max: 52 },
+    chest: { min: 52, max: 54 },
+    waist: null,
     hip: null,
     length: null,
     sleeve: null,
     fit: "true-to-size",
     shrinkage: "UK high-street chart. Check the care label.",
     searchUrl: "https://www.marksandspencer.com/search?q=4XL",
-    source: "Marks & Spencer UK 4XL body chart. Chest 56–58 in, waist 50–52 in. Hip, length, and sleeve are not on this row.",
+    source: "Marks & Spencer casual shirt chart. 4XL chest 52–54 in. 5XL chest is 56–58 in. Waist is not on this chart.",
   },
   {
     id: "hm",
@@ -796,6 +860,12 @@ export const brands: Brand[] = [
       "Indian and Pakistani numeric tag chart. A 4XL labeled 48–50 is a finished chest of 50–54.5 in, about 4 to 6 inches smaller than a US 4XL. Waist, hip, length, and sleeve are not shared across makers.",
   },
 ];
+
+export const brands: Brand[] = brandRecords.map((brand) => {
+  const editorial = editorialById[brand.id];
+  if (!editorial) throw new Error(`Missing brand editorial for ${brand.id}`);
+  return { ...brand, ...editorial };
+});
 
 export function getBrand(slug: string): Brand | undefined {
   return brands.find((brand) => brand.id === slug);
